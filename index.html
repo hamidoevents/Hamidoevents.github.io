@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hamido Events</title>
+<link rel="icon" href="https://i.imgur.com/jvqNV8y.png" type="image/png">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Baloo 2', cursive; background: linear-gradient(to right,#ffe066,#ff6b6b,#6b5b95,#3bceac); color:#333; overflow-x:hidden; }
+header { position:relative; text-align:center; padding:50px 20px 50px 20px; color:white; }
+header h1 { font-size:4rem; text-shadow:2px 2px #00000050; animation: floatText 3s ease-in-out infinite; margin-bottom:20px; }
+@keyframes floatText { 0%,100%{ transform:translateY(0);}50%{ transform:translateY(-15px);} }
+.bubble { position:absolute; border-radius:50%; opacity:0.7; animation: floatBubble linear infinite; pointer-events:none; }
+@keyframes floatBubble { 0%{transform:translateY(100vh) scale(0.5);} 100%{transform:translateY(-100vh) scale(1);} }
+nav { display:flex; justify-content:center; gap:20px; margin-top:30px; flex-wrap:wrap; }
+nav a { text-decoration:none; color:white; font-weight:bold; background:#ff6b6b; padding:10px 20px; border-radius:25px; transition: transform 0.3s, box-shadow 0.3s; position:relative; overflow:hidden; }
+nav a:hover { transform:scale(1.2); box-shadow:0 0 15px #fff; }
+section { padding:80px 20px; background: rgba(255,255,255,0.85); margin:20px auto; border-radius:20px; max-width:1200px; opacity:0; transform:translateY(50px); transition:all 0.8s ease-out; }
+section.visible { opacity:1; transform:translateY(0); }
+section h2 { text-align:center; margin-bottom:50px; font-size:3rem; color:#ff6b6b; }
+.espectaculos-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(250px,1fr)); gap:20px; }
+.espectaculo-card { background:#ffe066; padding:20px; border-radius:20px; text-align:center; box-shadow:0 5px 15px rgba(0,0,0,0.2); transition: transform 0.3s; cursor:pointer; }
+.espectaculo-card:hover { transform:scale(1.1); }
+.galeria { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); gap:15px; }
+.galeria img { width:100%; border-radius:15px; cursor:pointer; transition: transform 0.3s; }
+.galeria img:hover { transform:scale(1.05); }
+.youtube-container { position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:20px; }
+.youtube-container iframe { position:absolute; top:0; left:0; width:100%; height:100%; }
+footer { text-align:center; padding:40px 20px; background:#ff6b6b; color:white; border-radius:20px 20px 0 0; }
+.social-icons { display:flex; justify-content:center; gap:20px; margin-top:15px; }
+.social-icons a { display:inline-block; transition: transform 0.3s; }
+.social-icons a:hover { transform:scale(1.2); }
+#lightbox { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); display:flex; justify-content:center; align-items:center; visibility:hidden; opacity:0; transition:opacity 0.3s; }
+#lightbox img { max-width:90%; max-height:90%; border-radius:20px; }
+#lightbox.visible { visibility:visible; opacity:1; }
+.bubble-btn { position:absolute; border-radius:50%; pointer-events:none; opacity:0.7; animation: floatBtnBubble 1s ease-out forwards; }
+@keyframes floatBtnBubble { 0% { transform:scale(0) translateY(0); opacity:1;} 100% { transform:scale(1) translateY(-50px); opacity:0;} }
+#whatsapp-btn { position:fixed; bottom:20px; right:20px; background:#25D366; color:white; border-radius:50px; padding:15px 20px; font-size:1.5rem; text-decoration:none; box-shadow:0 5px 15px rgba(0,0,0,0.3); z-index:1000; display:flex; align-items:center; gap:10px; }
+</style>
+</head>
+<body>
+<header>
+<img src="https://i.imgur.com/jvqNV8y.png" alt="Hamido Events Logo" style="width:200px; border-radius:50%; margin-bottom:20px;">
+<h1>Hamido Events 🎉</h1>
+<div style="margin-top:20px; text-align:center;">
+<img src="https://i.imgur.com/gKeKg6J.png" alt="Fiesta Hamido Events" style="width:90%; max-width:900px; border-radius:20px; box-shadow:0 10px 20px rgba(0,0,0,0.3);">
+</div>
+<nav>
+<a href="#sobre">Sobre Nosotros</a>
+<a href="#espectaculos">Espectáculos</a>
+<a href="#galeria">Galería</a>
+<a href="#videos">Videos</a>
+<a href="#contacto">Contacto</a>
+</nav>
+<div id="bubbles"></div>
+</header>
+
+<section id="sobre">
+<h2>Sobre Nosotros</h2>
+<p style="text-align:center; font-size:1.2rem;">Hamido Events est une entreprise spécialisée dans l’organisation d’événements à Kénitra. Nous proposons des services professionnels pour les événements d’entreprise, les anniversaires et les fêtes privées. Nous prenons en charge la décoration, l’animation et tout ce qu’il faut pour créer des souvenirs inoubliables.</p>
+</section>
+
+<section id="espectaculos">
+<h2>Espectáculos</h2>
+<div class="espectaculos-grid">
+<div class="espectaculo-card">Hamido</div>
+<div class="espectaculo-card">DJ</div>
+<div class="espectaculo-card">Magia Infantil</div>
+<div class="espectaculo-card">Juegos y Desafíos</div>
+<div class="espectaculo-card">Canciones infantiles y para adultos</div>
+</div>
+</section>
+
+<section id="galeria">
+<h2>Galería</h2>
+<div class="galeria">
+<img src="https://i.imgur.com/B805BsY.png" alt="Galería 1">
+<img src="https://i.imgur.com/CfzqRPE.png" alt="Galería 2">
+<img src="https://i.imgur.com/gSHm9mA.png" alt="Galería 3">
+<img src="https://i.imgur.com/5dwvifg.png" alt="Galería 4">
+<img src="https://i.imgur.com/tGT6MHU.png" alt="Galería 5">
+<img src="https://i.imgur.com/SVTs24Q.png" alt="Galería 6">
+</div>
+</section>
+
+<section id="videos">
+<h2>Videos</h2>
+<div class="youtube-container">
+<iframe src="https://www.youtube.com/embed/xYsMBS95Xm0" title="Video de Hamido Events" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+</section>
+
+<section id="contacto">
+<h2>Contacto</h2>
+<form style="display:flex; flex-direction:column; gap:15px; max-width:600px; margin:auto;" onsubmit="enviarWhatsApp(event)">
+<input type="text" id="nombre" placeholder="Nombre" required style="padding:10px; border-radius:10px; border:1px solid #ccc;">
+<input type="email" id="email" placeholder="Correo Electrónico" required style="padding:10px; border-radius:10px; border:1px solid #ccc;">
+<textarea id="mensaje" placeholder="Mensaje" rows="5" style="padding:10px; border-radius:10px; border:1px solid #ccc;"></textarea>
+<button type="submit" style="padding:15px; border:none; border-radius:25px; background:#ff6b6b; color:white; font-weight:bold; cursor:pointer; font-size:1.2rem;">Enviar Mensaje</button>
+</form>
+</section>
+
+<footer>
+<img src="https://i.imgur.com/tuLogo.png" alt="Hamido Events Logo" style="width:150px; border-radius:50%; margin-bottom:10px;"><br>
+<div class="social-icons">
+<a href="https://www.tiktok.com/@jamal.nmar?_r=1&_t=ZN-94I6HvrxQCk" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/en/a/a9/TikTok_logo.svg" alt="TikTok" style="width:40px; height:40px;"></a>
+<a href="https://www.facebook.com/share/1GggvJtbEs/" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/0/05/Facebook_Logo_%282019%29.png" alt="Facebook" style="width:40px; height:40px;"></a>
+<a href="https://www.instagram.com/hamido_events?igsh=bDAxMjJ4b2xnaml4" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg" alt="Instagram" style="width:40px; height:40px;"></a>
+<a href="https://youtube.com/@hamidoyevents?si=UfZXIXdYDTs73l7s" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg" alt="YouTube" style="width:40px; height:40px;"></a>
+<a href="mailto:hamidoevents@gmail.com" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/4/4e/Gmail_Icon.png" alt="Gmail" style="width:40px; height:40px;"></a>
+</div>
+<img src="https://i.imgur.com/ahUYz51.png" alt="Logo Final Hamido Events" style="width:150px; border-radius:50%; margin-top:15px;"><br>
+© 2026 Hamido Events - Kénitra
+</footer>
+
+<div id="lightbox"><img src="" alt="Imagen"></div>
+
+<a href="https://wa.me/212600020523" target="_blank" id="whatsapp-btn">📱 WhatsApp</a>
+
+<script>
+const bubbleContainer = document.getElementById('bubbles');
+for(let i=0;i<30;i++){
+let bubble=document.createElement('div');
+bubble.className='bubble';
+let size=Math.random()*40+20;
+bubble.style.width=size+'px';
+bubble.style.height=size+'px';
+bubble.style.left=Math.random()*100+'vw';
+bubble.style.animationDuration=(Math.random()*10+5)+'s';
+bubble.style.background=`rgba(${Math.floor(Math.random()*255)},${Math.floor(Math.random()*255)},${Math.floor(Math.random()*255)},0.6)`;
+bubbleContainer.appendChild(bubble);
+}
+
+const sections=document.querySelectorAll('section');
+window.addEventListener('scroll',()=>{sections.forEach(sec=>{const rect=sec.getBoundingClientRect(); if(rect.top<window.innerHeight*0.8){sec.classList.add('visible');}});});
+
+const lightbox=document.getElementById('lightbox');
+const lightboxImg=lightbox.querySelector('img');
+document.querySelectorAll('.galeria img').forEach(img=>{
+img.addEventListener('click',()=>{
+lightboxImg.src=img.src;
+lightbox.classList.add('visible');
+});
+});
+lightbox.addEventListener('click',()=>{lightbox.classList.remove('visible');});
+
+function enviarWhatsApp(event) {
+event.preventDefault();
+const nombre = document.getElementById('nombre').value;
+const email = document.getElementById('email').value;
+const mensaje = document.getElementById('mensaje').value;
+const numero = '212600020523';
+const texto = `Hola, me llamo ${nombre} (${email}). ${mensaje}`;
+const url = `https://wa.me/${numero}?text=${encodeURIComponent(texto)}`;
+window.open(url, '_blank');
+}
+
+document.querySelectorAll('nav a, .espectaculo-card, button').forEach(el=>{
+el.addEventListener('click', (e)=>{
+for(let i=0;i<10;i++){
+let b=document.createElement('div');
+b.className='bubble-btn';
+b.style.background=`rgba(${Math.floor(Math.random()*255)},${Math.floor(Math.random()*255)},${Math.floor(Math.random()*255)},0.7)`;
+let rect=el.getBoundingClientRect();
+b.style.left=(rect.left+Math.random()*rect.width)+'px';
+b.style.top=(rect.top+Math.random()*rect.height)+'px';
+document.body.appendChild(b);
+setTimeout(()=>b.remove(),1000);
+}
+});
+});
+</script>
+</body>
+</html>
